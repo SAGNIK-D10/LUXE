@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   THEME VARIABLES
+   ============================================================ */
+
+/* Dark Mode (default) */
+:root,
+[data-theme="dark"] {
+  --color-bg: #0A0A0A;
+  --color-surface: #111111;
+  --color-card: #161616;
+  --color-border: #2A2A2A;
+  --color-gold: #C9A84C;
+  --color-gold-light: #E8C97A;
+  --color-gold-dark: #8A6820;
+  --color-text: #F5F0E8;
+  --color-text-muted: #9A9080;
+  --shadow-gold: rgba(201, 168, 76, 0.15);
+  --scrollbar-track: #050505;
+  --scrollbar-thumb: #C9A84C;
+  --scrollbar-thumb-hover: #E8C97A;
+  --grain-opacity: 0.06;
+}
+
+/* Light Mode */
+[data-theme="light"] {
+  --color-bg: #FAFAF8;
+  --color-surface: #F2F0EC;
+  --color-card: #FFFFFF;
+  --color-border: #E2DDD5;
+  --color-gold: #9A7B2D;
+  --color-gold-light: #B8942F;
+  --color-gold-dark: #6B5520;
+  --color-text: #1A1A18;
+  --color-text-muted: #7A7268;
+  --shadow-gold: rgba(154, 123, 45, 0.12);
+  --scrollbar-track: #F2F0EC;
+  --scrollbar-thumb: #9A7B2D;
+  --scrollbar-thumb-hover: #B8942F;
+  --grain-opacity: 0.03;
+}
+
+/* Smooth transitions when switching themes */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-text font-body antialiased;
+  scroll-behavior: smooth;
+}
+
+/* Hide custom cursor on touch devices */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
+
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Product image containers — always white bg */
+.product-img-wrap {
+  background: #ffffff;
+}
+
+/* Light mode product card subtle shadow */
+[data-theme="light"] .product-img-wrap {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  mix-blend-mode: soft-light;
+  opacity: var(--grain-opacity);
+  z-index: 0;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transition-luxe {
+  transition: all 0.4s ease;
+}
+
+/* Scale-in for badge animations */
+@keyframes scale-in {
+  0% {
+    transform: scale(0);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Animate fade in */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease;
+}
+
+/* Mobile touch — always show action buttons */
+@media (hover: none) {
+  .group .group-hover\:opacity-100 {
+    opacity: 1 !important;
+  }
+
+  .group .group-hover\:translate-y-0 {
+    transform: translateY(0) !important;
+  }
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Theme toggle button animation */
+@keyframes theme-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(1.2) rotate(15deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.theme-toggle-animate {
+  animation: theme-pop 0.4s ease;
+}
